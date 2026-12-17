@@ -156,6 +156,7 @@ function ouvrir(p) {
   document.getElementById('charge').style.display = 'flex';
   document.getElementById('geste').style.opacity = 1;
   vue.alt = p.nom;
+  essais = 0; document.getElementById('charge').textContent = 'Chargement du plat…';
   vue.src = p.modele;
   document.getElementById('fiche').classList.add('ouverte');
   history.pushState({ fiche: 1 }, '');
@@ -165,6 +166,12 @@ vue.addEventListener('load', () => {
   setTimeout(() => document.getElementById('geste').style.opacity = 0, 3500);
   document.getElementById('pasAR').style.display = vue.canActivateAR ? 'none' : 'block';
   document.getElementById('voirTable').style.display = vue.canActivateAR ? '' : 'none';
+});
+let essais = 0;
+vue.addEventListener('error', () => {
+  const charge = document.getElementById('charge');
+  if (essais++ < 2) { const src = vue.src.split('?')[0]; setTimeout(() => { vue.src = src + '?essai=' + essais; }, 1500); }
+  else charge.textContent = 'Connexion faible… touche ← puis réessaie';
 });
 vue.addEventListener('camera-change', e => { if (e.detail.source === 'user-interaction') document.getElementById('geste').style.opacity = 0; });
 
