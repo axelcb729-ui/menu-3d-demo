@@ -35,7 +35,7 @@
 </div>
 <script>
 const params = new URLSearchParams(location.search);
-document.getElementById('adresse').value = params.get('url') || location.origin + '/';
+document.getElementById('adresse').value = params.get('url') || new URL('../', location.href).href;
 fetch('../' + (params.get('menu') || 'menu.json')).then(r => r.json()).then(m => {
   document.getElementById('nom').textContent = m.restaurant;
   if (m.couleur) document.documentElement.style.setProperty('--accent', m.couleur);
