@@ -1,43 +1,66 @@
 {
-  "restaurant": "Le Petit Comptoir",
-  "sousTitre": "Café · Pâtisserie maison",
-  "couleur": "#b5542c",
+  "restaurant": "Maison Opaline",
+  "sousTitre": "Restaurant gastronomique · Menu de saison",
+  "theme": {
+    "accent": "#c9a45c",
+    "fond": "#141210",
+    "texte": "#f3ece1",
+    "doux": "#a89c8c",
+    "carte": "#1f1b18",
+    "bord": "#3a322b",
+    "scene": "radial-gradient(circle at 50% 45%, #3a332d 0%, #141210 75%)",
+    "titres": "\"Cormorant Garamond\", Georgia, serif"
+  },
   "plats": [
     {
-      "id": "croissant",
-      "categorie": "Viennoiseries",
-      "nom": "Croissant pur beurre",
-      "description": "Feuilleté à la main chaque matin, beurre AOP Charentes-Poitou.",
-      "prix": "1,80 €",
-      "modele": "modeles/croissant/croissant_1k.gltf",
-      "photo": "modeles/croissant/apercu.webp"
+      "id": "huitres",
+      "categorie": "Entrées",
+      "nom": "Huîtres de Cancale n°2",
+      "description": "Six huîtres sur glace, mignonnette à l'échalote grise et citron de Menton.",
+      "prix": "24 €",
+      "modele": "modeles/huitres/plat.glb",
+      "photo": "modeles/huitres/apercu.webp",
+      "credit": "« Oysters » par alban sur Sketchfab (CC BY 4.0)"
     },
     {
-      "id": "carrot_cake",
-      "categorie": "Pâtisseries",
-      "nom": "Carrot cake",
-      "description": "Carottes râpées, noix, cannelle et glaçage au fromage frais.",
-      "prix": "5,50 €",
-      "modele": "modeles/carrot_cake/carrot_cake_1k.gltf",
-      "photo": "modeles/carrot_cake/apercu.webp"
+      "id": "sashimi",
+      "categorie": "Entrées",
+      "nom": "Sashimi du marché",
+      "description": "Saumon label rouge, thon rouge et daurade, daikon et shiso, sauce yuzu.",
+      "prix": "28 €",
+      "modele": "modeles/sashimi/plat.glb",
+      "photo": "modeles/sashimi/apercu.webp",
+      "credit": "« Sashimi plate » par alban sur Sketchfab (CC BY 4.0)"
     },
     {
-      "id": "strawberry_chocolate_cake",
-      "categorie": "Pâtisseries",
-      "nom": "Fraisier chocolat",
-      "description": "Génoise cacao, crème légère et fraises fraîches de saison.",
-      "prix": "6,20 €",
-      "modele": "modeles/strawberry_chocolate_cake/strawberry_chocolate_cake_1k.gltf",
-      "photo": "modeles/strawberry_chocolate_cake/apercu.webp"
+      "id": "brochette",
+      "categorie": "Plats",
+      "nom": "Lotte et gambas en suspension",
+      "description": "Brochette de lotte et gambas snackées, légumes confits, jus de crustacés au piment d'Espelette.",
+      "prix": "42 €",
+      "modele": "modeles/brochette/plat.glb",
+      "photo": "modeles/brochette/apercu.webp",
+      "credit": "« Monkfish and Gambas suspended skewer » par alban sur Sketchfab (CC BY 4.0)"
     },
     {
-      "id": "tea_set_01",
-      "categorie": "Boissons",
-      "nom": "Service à thé",
-      "description": "Théière pour deux, thé noir, vert ou infusion au choix.",
-      "prix": "7,00 €",
-      "modele": "modeles/tea_set_01/tea_set_01_1k.gltf",
-      "photo": "modeles/tea_set_01/apercu.webp"
+      "id": "creme_brulee",
+      "categorie": "Desserts",
+      "nom": "Crème brûlée à la vanille Bourbon",
+      "description": "Crème onctueuse infusée à la gousse de Madagascar, caramel craquant minute.",
+      "prix": "14 €",
+      "modele": "modeles/creme_brulee/plat.glb",
+      "photo": "modeles/creme_brulee/apercu.webp",
+      "credit": "« Crème brûlée » par Loïc Norgeot sur Sketchfab (CC BY 4.0)"
+    },
+    {
+      "id": "fondant",
+      "categorie": "Desserts",
+      "nom": "Fondant grand cru",
+      "description": "Chocolat noir 70 % Guanaja, cœur coulant, servi tiède sur assiette de Gien.",
+      "prix": "16 €",
+      "modele": "modeles/fondant/plat.glb",
+      "photo": "modeles/fondant/apercu.webp",
+      "credit": "« Chocolate fondant » par alban sur Sketchfab (CC BY 4.0)"
     }
   ]
 }
