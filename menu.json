@@ -18,8 +18,8 @@
       "nom": "Huîtres de Cancale n°2",
       "description": "Six huîtres sur glace, mignonnette à l'échalote grise et citron de Menton.",
       "prix": "24 €",
-      "modele": "modeles/huitres/plat.glb",
-      "photo": "modeles/huitres/apercu.webp",
+      "modele": "modeles/huitres/plat.glb?v=2",
+      "photo": "modeles/huitres/apercu.webp?v=2",
       "credit": "« Oysters » par alban sur Sketchfab (CC BY 4.0)"
     },
     {
@@ -28,8 +28,8 @@
       "nom": "Sashimi du marché",
       "description": "Saumon label rouge, thon rouge et daurade, daikon et shiso, sauce yuzu.",
       "prix": "28 €",
-      "modele": "modeles/sashimi/plat.glb",
-      "photo": "modeles/sashimi/apercu.webp",
+      "modele": "modeles/sashimi/plat.glb?v=2",
+      "photo": "modeles/sashimi/apercu.webp?v=2",
       "credit": "« Sashimi plate » par alban sur Sketchfab (CC BY 4.0)"
     },
     {
@@ -38,8 +38,8 @@
       "nom": "Lotte et gambas en suspension",
       "description": "Brochette de lotte et gambas snackées, légumes confits, jus de crustacés au piment d'Espelette.",
       "prix": "42 €",
-      "modele": "modeles/brochette/plat.glb",
-      "photo": "modeles/brochette/apercu.webp",
+      "modele": "modeles/brochette/plat.glb?v=2",
+      "photo": "modeles/brochette/apercu.webp?v=2",
       "credit": "« Monkfish and Gambas suspended skewer » par alban sur Sketchfab (CC BY 4.0)"
     },
     {
@@ -48,8 +48,8 @@
       "nom": "Crème brûlée à la vanille Bourbon",
       "description": "Crème onctueuse infusée à la gousse de Madagascar, caramel craquant minute.",
       "prix": "14 €",
-      "modele": "modeles/creme_brulee/plat.glb",
-      "photo": "modeles/creme_brulee/apercu.webp",
+      "modele": "modeles/creme_brulee/plat.glb?v=2",
+      "photo": "modeles/creme_brulee/apercu.webp?v=2",
       "credit": "« Crème brûlée » par Loïc Norgeot sur Sketchfab (CC BY 4.0)"
     },
     {
@@ -58,8 +58,8 @@
       "nom": "Fondant grand cru",
       "description": "Chocolat noir 70 % Guanaja, cœur coulant, servi tiède sur assiette de Gien.",
       "prix": "16 €",
-      "modele": "modeles/fondant/plat.glb",
-      "photo": "modeles/fondant/apercu.webp",
+      "modele": "modeles/fondant/plat.glb?v=2",
+      "photo": "modeles/fondant/apercu.webp?v=2",
       "credit": "« Chocolate fondant » par alban sur Sketchfab (CC BY 4.0)"
     }
   ]
