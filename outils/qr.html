@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR code du menu</title>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<style>
+  body { font-family: -apple-system, sans-serif; background: #e9e4de; margin: 0; padding: 24px; color: #2b211c; }
+  .reglage { max-width: 560px; margin: 0 auto 24px; display: flex; gap: 8px; }
+  .reglage input { flex: 1; padding: 10px; font-size: 15px; border-radius: 10px; border: 1px solid #ccc; }
+  .reglage button { padding: 10px 16px; border: 0; border-radius: 10px; background: #2b211c; color: #fff; font-size: 15px; }
+  /* Le chevalet à poser sur la table */
+  .chevalet { width: 360px; margin: 0 auto; background: #f7f1ea; border-radius: 24px; padding: 34px 30px 26px;
+              text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.12); }
+  .chevalet h1 { font-family: Georgia, serif; margin: 0; font-size: 28px; }
+  .chevalet .accroche { margin: 10px 0 20px; font-size: 18px; font-weight: 600; color: var(--accent, #b5542c); }
+  #qr { background: #fff; border-radius: 18px; padding: 16px; display: inline-block; }
+  #qr svg { width: 230px; height: 230px; display: block; }
+  .chevalet .etapes { margin-top: 18px; font-size: 14px; color: #7a6a60; line-height: 1.6; }
+  @media print { body { background: #fff; padding: 0; } .reglage { display: none; } .chevalet { box-shadow: none; } }
+</style>
+</head>
+<body>
+<div class="reglage">
+  <input id="adresse" placeholder="Adresse du menu">
+  <button onclick="dessiner()">OK</button>
+  <button onclick="print()">Imprimer</button>
+</div>
+<div class="chevalet">
+  <h1 id="nom">Menu</h1>
+  <div class="accroche">📱 Voyez nos plats en 3D sur votre table</div>
+  <div id="qr"></div>
+  <div class="etapes">1. Ouvrez l'appareil photo<br>2. Visez le code<br>3. Touchez un plat → « Voir sur ma table »</div>
+</div>
+<script>
+const params = new URLSearchParams(location.search);
+document.getElementById('adresse').value = params.get('url') || location.origin + '/';
+fetch('../' + (params.get('menu') || 'menu.json')).then(r => r.json()).then(m => {
+  document.getElementById('nom').textContent = m.restaurant;
+  if (m.couleur) document.documentElement.style.setProperty('--accent', m.couleur);
+});
+function dessiner() {
+  const qr = qrcode(0, 'M');
+  qr.addData(document.getElementById('adresse').value.trim());
+  qr.make();
+  document.getElementById('qr').innerHTML = qr.createSvgTag({ cellSize: 6, margin: 0, scalable: true });
+}
+dessiner();
+</script>
+</body>
+</html>

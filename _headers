@@ -1,0 +1,7 @@
+/*.gltf
+  Content-Type: model/gltf+json
+  Access-Control-Allow-Origin: *
+/modeles/*
+  Access-Control-Allow-Origin: *
+/menu.json
+  Cache-Control: no-cache

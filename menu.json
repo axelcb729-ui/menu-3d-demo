@@ -1,0 +1,43 @@
+{
+  "restaurant": "Le Petit Comptoir",
+  "sousTitre": "Café · Pâtisserie maison",
+  "couleur": "#b5542c",
+  "plats": [
+    {
+      "id": "croissant",
+      "categorie": "Viennoiseries",
+      "nom": "Croissant pur beurre",
+      "description": "Feuilleté à la main chaque matin, beurre AOP Charentes-Poitou.",
+      "prix": "1,80 €",
+      "modele": "modeles/croissant/croissant_1k.gltf",
+      "photo": "modeles/croissant/apercu.webp"
+    },
+    {
+      "id": "carrot_cake",
+      "categorie": "Pâtisseries",
+      "nom": "Carrot cake",
+      "description": "Carottes râpées, noix, cannelle et glaçage au fromage frais.",
+      "prix": "5,50 €",
+      "modele": "modeles/carrot_cake/carrot_cake_1k.gltf",
+      "photo": "modeles/carrot_cake/apercu.webp"
+    },
+    {
+      "id": "strawberry_chocolate_cake",
+      "categorie": "Pâtisseries",
+      "nom": "Fraisier chocolat",
+      "description": "Génoise cacao, crème légère et fraises fraîches de saison.",
+      "prix": "6,20 €",
+      "modele": "modeles/strawberry_chocolate_cake/strawberry_chocolate_cake_1k.gltf",
+      "photo": "modeles/strawberry_chocolate_cake/apercu.webp"
+    },
+    {
+      "id": "tea_set_01",
+      "categorie": "Boissons",
+      "nom": "Service à thé",
+      "description": "Théière pour deux, thé noir, vert ou infusion au choix.",
+      "prix": "7,00 €",
+      "modele": "modeles/tea_set_01/tea_set_01_1k.gltf",
+      "photo": "modeles/tea_set_01/apercu.webp"
+    }
+  ]
+}

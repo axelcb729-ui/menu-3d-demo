@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Menu 3D</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
+<style>
+  :root { --accent: #b5542c; --fond: #f7f1ea; --texte: #2b211c; --doux: #7a6a60; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         background: var(--fond); color: var(--texte); }
+  header { padding: 36px 22px 18px; text-align: center; }
+  header h1 { font-family: Georgia, "Times New Roman", serif; font-size: 32px; margin: 0; letter-spacing: .5px; }
+  header p { margin: 6px 0 0; color: var(--doux); font-size: 15px; }
+  .astuce { margin: 14px auto 0; display: inline-flex; gap: 8px; align-items: center; background: #fff;
+            border-radius: 999px; padding: 8px 14px; font-size: 13px; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+  nav { position: sticky; top: 0; z-index: 5; background: var(--fond); display: flex; gap: 8px;
+        overflow-x: auto; padding: 10px 16px; scrollbar-width: none; }
+  nav::-webkit-scrollbar { display: none; }
+  nav button { border: 1px solid #e3d6ca; background: #fff; color: var(--texte); border-radius: 999px;
+               padding: 8px 16px; font-size: 14px; white-space: nowrap; }
+  nav button.actif { background: var(--accent); border-color: var(--accent); color: #fff; }
+  main { padding: 4px 16px 60px; max-width: 640px; margin: 0 auto; }
+  h2 { font-family: Georgia, serif; font-size: 21px; margin: 24px 4px 10px; }
+  .plat { display: flex; gap: 14px; background: #fff; border-radius: 18px; padding: 12px; margin-bottom: 12px;
+          box-shadow: 0 2px 10px rgba(60,30,10,.06); cursor: pointer; width: 100%; border: 0; text-align: left;
+          font: inherit; color: inherit; }
+  .plat:active { transform: scale(.985); }
+  .vignette { position: relative; flex: 0 0 96px; height: 96px; border-radius: 14px; overflow: hidden;
+              background: radial-gradient(circle at 50% 40%, #fff, #efe4d8); }
+  .vignette img { width: 100%; height: 100%; object-fit: contain; }
+  .badge { position: absolute; left: 6px; bottom: 6px; background: rgba(43,33,28,.85); color: #fff;
+           font-size: 11px; font-weight: 600; border-radius: 6px; padding: 2px 6px; }
+  .infos { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .infos strong { font-size: 16px; }
+  .infos span { color: var(--doux); font-size: 13.5px; line-height: 1.35; margin-top: 4px; }
+  .prix { margin-top: auto; padding-top: 6px; font-weight: 700; color: var(--accent); }
+
+  /* Fiche 3D plein écran */
+  #fiche { position: fixed; inset: 0; z-index: 20; background: var(--fond); display: none; flex-direction: column; }
+  #fiche.ouverte { display: flex; animation: monte .28s ease-out; }
+  @keyframes monte { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+  #fermer { position: absolute; top: calc(14px + env(safe-area-inset-top)); left: 14px; z-index: 3; width: 42px; height: 42px;
+            border-radius: 50%; border: 0; background: #fff; font-size: 22px; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+  model-viewer { flex: 1; width: 100%; background: radial-gradient(circle at 50% 45%, #fff 0%, #efe4d8 75%);
+                 --poster-color: transparent; }
+  #voirTable { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); border: 0;
+               background: var(--accent); color: #fff; font-size: 17px; font-weight: 600; padding: 15px 26px;
+               border-radius: 999px; box-shadow: 0 6px 20px rgba(181,84,44,.45); white-space: nowrap; }
+  .geste { position: absolute; top: calc(22px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
+           background: rgba(255,255,255,.9); border-radius: 999px; padding: 7px 14px; font-size: 13px; color: var(--doux);
+           pointer-events: none; transition: opacity .6s; white-space: nowrap; }
+  .chargement { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+                color: var(--doux); font-size: 14px; pointer-events: none; }
+  .detail { padding: 18px 22px calc(22px + env(safe-area-inset-bottom)); background: #fff; border-radius: 22px 22px 0 0;
+            box-shadow: 0 -4px 18px rgba(0,0,0,.06); }
+  .detail h3 { margin: 0; font-family: Georgia, serif; font-size: 23px; display: flex; justify-content: space-between; gap: 12px; }
+  .detail h3 b { color: var(--accent); font-family: -apple-system, sans-serif; font-size: 19px; }
+  .detail p { margin: 8px 0 0; color: var(--doux); line-height: 1.45; }
+  #pasAR { display: none; margin-top: 10px; font-size: 13px; color: var(--doux); }
+  footer { text-align: center; font-size: 12px; color: #b3a59a; padding-bottom: 30px; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="nomResto"></h1>
+  <p id="sousTitre"></p>
+  <div class="astuce">✨ Touche un plat pour le voir en 3D sur ta table</div>
+</header>
+<nav id="onglets"></nav>
+<main id="carte"></main>
+<footer>Menu en 3D</footer>
+
+<div id="fiche">
+  <button id="fermer" aria-label="Fermer">←</button>
+  <model-viewer id="vue" camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="0" rotation-per-second="20deg"
+     shadow-intensity="1.2" shadow-softness="0.8" exposure="1.05" environment-image="neutral"
+     ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor"
+     interaction-prompt="none" camera-orbit="0deg 70deg auto">
+    <div class="chargement" slot="progress-bar" id="charge">Chargement du plat…</div>
+    <button slot="ar-button" id="voirTable">📱 Voir sur ma table</button>
+    <div class="geste" id="geste">☝️ Fais-le tourner avec ton doigt</div>
+  </model-viewer>
+  <div class="detail">
+    <h3><span id="ficheNom"></span><b id="fichePrix"></b></h3>
+    <p id="ficheDesc"></p>
+    <p id="pasAR">Pour le poser sur ta table, ouvre ce menu sur ton téléphone (scanne le QR code).</p>
+  </div>
+</div>
+
+<script>
+const params = new URLSearchParams(location.search);
+const source = params.get('menu') || 'menu.json';
+const vue = document.getElementById('vue');
+
+fetch(source, { cache: 'no-cache' }).then(r => r.json()).then(menu => {
+  document.title = menu.restaurant + ' – Menu 3D';
+  document.getElementById('nomResto').textContent = menu.restaurant;
+  document.getElementById('sousTitre').textContent = menu.sousTitre || '';
+  if (menu.couleur) document.documentElement.style.setProperty('--accent', menu.couleur);
+
+  const categories = [...new Set(menu.plats.map(p => p.categorie))];
+  const carte = document.getElementById('carte'), onglets = document.getElementById('onglets');
+  categories.forEach((cat, i) => {
+    const id = 'cat' + i;
+    const b = document.createElement('button');
+    b.textContent = cat; if (i === 0) b.classList.add('actif');
+    b.onclick = () => document.getElementById(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    onglets.appendChild(b);
+    const h = document.createElement('h2'); h.id = id; h.textContent = cat; h.style.scrollMarginTop = '60px';
+    carte.appendChild(h);
+    menu.plats.filter(p => p.categorie === cat).forEach(p => carte.appendChild(carteDuPlat(p)));
+  });
+
+  // L'onglet actif suit le défilement
+  const titres = [...carte.querySelectorAll('h2')];
+  addEventListener('scroll', () => {
+    let actif = 0; titres.forEach((t, i) => { if (t.getBoundingClientRect().top < 120) actif = i; });
+    [...onglets.children].forEach((b, i) => b.classList.toggle('actif', i === actif));
+  }, { passive: true });
+
+  // Lien direct vers un plat : ?plat=croissant
+  const direct = menu.plats.find(p => p.id === params.get('plat'));
+  if (direct) ouvrir(direct);
+});
+
+function carteDuPlat(p) {
+  const el = document.createElement('button');
+  el.className = 'plat';
+  el.innerHTML = `<div class="vignette"><img alt="" loading="lazy"><span class="badge">3D</span></div>
+    <div class="infos"><strong></strong><span></span><div class="prix"></div></div>`;
+  const img = el.querySelector('img');
+  img.src = p.photo; img.onerror = () => img.remove();
+  el.querySelector('strong').textContent = p.nom;
+  el.querySelector('.infos span').textContent = p.description || '';
+  el.querySelector('.prix').textContent = p.prix || '';
+  el.onclick = () => ouvrir(p);
+  return el;
+}
+
+function ouvrir(p) {
+  document.getElementById('ficheNom').textContent = p.nom;
+  document.getElementById('fichePrix').textContent = p.prix || '';
+  document.getElementById('ficheDesc').textContent = p.description || '';
+  document.getElementById('charge').style.display = 'flex';
+  document.getElementById('geste').style.opacity = 1;
+  vue.alt = p.nom;
+  vue.src = p.modele;
+  document.getElementById('fiche').classList.add('ouverte');
+  history.pushState({ fiche: 1 }, '');
+}
+vue.addEventListener('load', () => {
+  document.getElementById('charge').style.display = 'none';
+  setTimeout(() => document.getElementById('geste').style.opacity = 0, 3500);
+  document.getElementById('pasAR').style.display = vue.canActivateAR ? 'none' : 'block';
+  document.getElementById('voirTable').style.display = vue.canActivateAR ? '' : 'none';
+});
+vue.addEventListener('camera-change', e => { if (e.detail.source === 'user-interaction') document.getElementById('geste').style.opacity = 0; });
+
+function fermer() { document.getElementById('fiche').classList.remove('ouverte'); vue.src = ''; }
+document.getElementById('fermer').onclick = () => history.back();
+addEventListener('popstate', fermer);
+</script>
+</body>
+</html>
