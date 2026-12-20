@@ -74,7 +74,7 @@
 </header>
 <nav id="onglets"></nav>
 <main id="carte"></main>
-<footer id="credits">Menu en 3D</footer>
+<footer id="credits">Menu en 3D par <b>Visual Menu</b></footer>
 
 <div id="fiche">
   <button id="fermer" aria-label="Fermer">←</button>
@@ -106,7 +106,7 @@ fetch(source, { cache: 'no-cache' }).then(r => r.json()).then(menu => {
   if (menu.couleur) document.documentElement.style.setProperty('--accent', menu.couleur);
   for (const [k, v] of Object.entries(menu.theme || {})) document.documentElement.style.setProperty('--' + k, v);
   const credits = menu.plats.filter(p => p.credit).map(p => p.credit);
-  if (credits.length) document.getElementById('credits').innerHTML = 'Menu en 3D<br>Modèles 3D : ' + credits.map(c => c.replace(/</g, '&lt;')).join(' · ');
+  if (credits.length) document.getElementById('credits').innerHTML = 'Menu en 3D par <b>Visual Menu</b><br>Modèles 3D : ' + credits.map(c => c.replace(/</g, '&lt;')).join(' · ');
 
   const categories = [...new Set(menu.plats.map(p => p.categorie))];
   const carte = document.getElementById('carte'), onglets = document.getElementById('onglets');
