@@ -52,6 +52,15 @@
       "photo": "modeles/cheesecake/apercu.webp?v=1"
     },
     {
+      "id": "tiramisu",
+      "categorie": "Desserts",
+      "nom": "Tiramisu de la maison",
+      "description": "Biscuits imbibés d'espresso, crème au mascarpone, cacao amer tamisé à la minute.",
+      "prix": "13 €",
+      "modele": "modeles/tiramisu/plat.glb?v=1",
+      "photo": "modeles/tiramisu/apercu.webp?v=1"
+    },
+    {
       "id": "creme_brulee",
       "categorie": "Desserts",
       "nom": "Crème brûlée à la vanille Bourbon",
