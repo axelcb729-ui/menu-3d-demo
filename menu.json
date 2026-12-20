@@ -43,6 +43,15 @@
       "credit": "« Monkfish and Gambas suspended skewer » par alban sur Sketchfab (CC BY 4.0)"
     },
     {
+      "id": "cheesecake",
+      "categorie": "Desserts",
+      "nom": "Cheesecake basque",
+      "description": "Cœur crémeux, croûte caramélisée au four à très haute température, servi à température ambiante.",
+      "prix": "12 €",
+      "modele": "modeles/cheesecake/plat.glb?v=1",
+      "photo": "modeles/cheesecake/apercu.webp?v=1"
+    },
+    {
       "id": "creme_brulee",
       "categorie": "Desserts",
       "nom": "Crème brûlée à la vanille Bourbon",
